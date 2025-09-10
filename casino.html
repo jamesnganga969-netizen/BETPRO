@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky7 Casino - Premium Online Betting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a1f35;
+            --secondary: #2a304e;
+            --accent: #e74c3c;
+            --accent2: #3498db;
+            --dark: #12151f;
+            --light: #f5f5f5;
+            --success: #2ecc71;
+            --gold: #f1c40f;
+            --purple: #9b59b6;
+        }
+        
+        body {
+            background-color: #0f1219;
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-balance {
+            background: var(--secondary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--accent2);
+            color: var(--accent2);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534477675270-c2c0f6bebf54?ixlib=rb-4.0.3') no-repeat center center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(90deg, var(--purple), var(--accent2));
+            padding: 15px 0;
+            text-align: center;
+        }
+        
+        .promo-banner p {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .promo-banner span {
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+        
+        /* Casino Navigation */
+        .casino-nav {
+            background-color: var(--secondary);
+            padding: 20px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .casino-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .casino-nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        .casino-nav ul li a.active,
+        .casino-nav ul li a:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Games Section */
+        .games-section {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--light);
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .game-card {
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .game-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .game-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .game-card:hover .game-image img {
+            transform: scale(1.1);
+        }
+        
+        .game-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .game-content {
+            padding: 20px;
+        }
+        
+        .game-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #ccc;
+        }
+        
+        .game-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .game-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        
+        .game-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Live Casino Section */
+        .live-casino {
+            background-color: var(--dark);
+            padding: 50px 0;
+        }
+        
+        /* Jackpot Section */
+        .jackpot-section {
+            background: linear-gradient(90deg, var(--purple), var(--accent2));
+            padding: 50px 0;
+            text-align: center;
+        }
+        
+        .jackpot-amount {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin: 20px 0;
+        }
+        
+        /* Promotions Section */
+        .promotions {
+            padding: 50px 0;
+        }
+        
+        .promo-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .promo-card {
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .promo-image {
+            height: 160px;
+            overflow: hidden;
+        }
+        
+        .promo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .promo-content {
+            padding: 20px;
+        }
+        
+        .promo-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+        
+        .promo-desc {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .payment-method {
+            background-color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .casino-nav ul {
+                justify-content: flex-start;
+            }
+            
+            .user-section {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* Animation for jackpot */
+        @keyframes jackpot {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .jackpot-amount {
+            animation: jackpot 2s infinite;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: var(--success);
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--primary);
+            border-radius: 10px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ccc;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+        
+        /* Game window */
+        .game-window {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark);
+            z-index: 1001;
+            flex-direction: column;
+        }
+        
+        .game-header {
+            background-color: var(--primary);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .game-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .slot-machine {
+            width: 300px;
+            background: linear-gradient(145deg, #2c3e50, #1a2530);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        .slot-reels {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .reel {
+            flex: 1;
+            height: 100px;
+            background-color: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slot-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .spin-btn {
+            flex: 1;
+            padding: 15px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .spin-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .spin-btn.stop {
+            background-color: var(--accent2);
+        }
+        
+        .spin-btn.stop:hover {
+            background-color: #2980b9;
+        }
+        
+        .bet-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            align-items: center;
+        }
+        
+        .bet-amount {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            width: 80px;
+        }
+        
+        .balance-info {
+            margin-top: 20px;
+            font-size: 18px;
+            background: var(--secondary);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        
+        .win-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1002;
+            flex-direction: column;
+        }
+        
+        .win-text {
+            font-size: 48px;
+            color: var(--gold);
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .auto-spin-controls {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-dice"></i>
+                Lucky7 Casino
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="sammypro.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-gamepad"></i> Casino</a></li>
+                    <li><a href="#"><i class="fas fa-tower-broadcast"></i> Live</a></li>
+                    <li><a href="#"><i class="fas fa-gift"></i> Promotions</a></li>
+                    <li><a href="#"><i class="fas fa-wallet"></i> Payments</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="user-balance">
+                    <i class="fas fa-coins"></i> $1,240.00
+                </div>
+                <button class="btn btn-outline"><i class="fas fa-deposit"></i> Deposit</button>
+                <button class="btn btn-primary"><i class="fas fa-user"></i> Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Welcome to Lucky7 Casino</h1>
+            <p>Play the best casino games with up to <span class="highlight">$1000 welcome bonus</span> for new players!</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Sign Up Now</button>
+                <button class="btn btn-outline"><i class="fas fa-info-circle"></i> Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <div class="container">
+            <p><i class="fas fa-star"></i> <span>Limited Time Offer:</span> Get 200% bonus on your first deposit! Use code: CASINO200</p>
+        </div>
+    </div>
+
+    <!-- Casino Navigation -->
+    <div class="casino-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#" class="active"><i class="fas fa-sliders-h"></i> Featured</a></li>
+                <li><a href="#"><i class="fas fa-dice"></i> Slots</a></li>
+                <li><a href="#"><i class="fas fa-spade"></i> Table Games</a></li>
+                <li><a href="#"><i class="fas fa-tower-broadcast"></i> Live Casino</a></li>
+                <li><a href="#"><i class="fas fa-poker-chip"></i> Poker</a></li>
+                <li><a href="#"><i class="fas fa-dollar-sign"></i> Jackpots</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Featured Games Section -->
+        <section class="games-section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Featured Games</h2>
+            <div class="games-grid">
+                <!-- Game 1 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1534477675270-c2c0f6bebf54?ixlib=rb-4.0.3" alt="Mega Fortune">
+                        <div class="game-badge">Popular</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Mega Fortune</h3>
+                        <div class="game-info">
+                            <span><i class="fas fa-coins"></i> Jackpot: $2.4M</span>
+                            <span><i class="fas fa-user"></i> 4,382 playing</span>
+                        </div>
+                        <div class="game-action">
+                            <span>RTP: 96.2%</span>
+                            <a class="game-btn play-btn" data-game="Mega Fortune">Play</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3" alt="Starburst">
+                        <div class="game-badge">New</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Starburst</h3>
+                        <div class="game-info">
+                            <span><i class="fas fa-coins"></i> Jackpot: $500K</span>
+                            <span><i class="fas fa-user"></i> 3,145 playing</span>
+                        </div>
+                        <div class="game-action">
+                            <span>RTP: 96.1%</span>
+                            <a class="game-btn play-btn" data-game="Starburst">Play</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1510993511679-8d87b9985090?ixlib=rb-4.0.3" alt="Blackjack">
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">VIP Blackjack</h3>
+                        <div class="game-info">
+                            <span><i class="fas fa-coins"></i> Min bet: $5</span>
+                            <span><i class="fas fa-user"></i> 1,872 playing</span>
+                        </div>
+                        <div class="game-action">
+                            <span>RTP: 99.5%</span>
+                            <a class="game-btn play-btn" data-game="Blackjack">Play</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Casino Section -->
+        <section class="live-casino">
+            <h2 class="section-title"><i class="fas fa-tower-broadcast"></i> Live Casino</h2>
+            <div class="games-grid">
+                <!-- Live Game 1 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1519817914152-22d216bb9170?ixlib=rb-4.0.3" alt="Live Roulette">
+                        <div class="game-badge">LIVE</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Live Roulette</h3>
+                        <div class="game-info">
+                            <span><i class="fas fa-user-tie"></i> Dealer: Sophia</span>
+                            <span><i class="fas fa-user"></i> 562 playing</span>
+                        </div>
+                        <div class="game-action">
+                            <span>Limit: $5-$5,000</span>
+                            <a class="game-btn play-btn" data-game="Live Roulette">Join</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Live Game 2 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1581089778245-3ce67677f718?ixlib=rb-4.0.3" alt="Live Baccarat">
+                        <div class="game-badge">LIVE</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Live Baccarat</h3>
+                        <div class="game-info">
+                            <span><i class="fas fa-user-tie"></i> Dealer: James</span>
+                            <span><i class="fas fa-user"></i> 421 playing</span>
+                        </div>
+                        <div class="game-action">
+                            <span>Limit: $10-$10,000</span>
+                            <a class="game-btn play-btn" data-game="Live Baccarat">Join</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Live Game 3 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1534477675270-c2c0f6bebf54?ixlib=rb-4.0.3" alt="Live Blackjack">
+                        <div class="game-badge">LIVE</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Live Blackjack</h3>
+                        <div class="game-info">
+                            <span><i class="fas fa-user-tie"></i> Dealer: Michael</span>
+                            <span><i class="fas fa-user"></i> 783 playing</span>
+                        </div>
+                        <div class="game-action">
+                            <span>Limit: $5-$2,500</span>
+                            <a class="game-btn play-btn" data-game="Live Blackjack">Join</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jackpot Section -->
+        <section class="jackpot-section">
+            <div class="container">
+                <h2>Progressive Jackpot</h2>
+                <p>Someone will win soon! Current estimated jackpot:</p>
+                <div class="jackpot-amount">$8,452,129</div>
+                <button class="btn btn-primary"><i class="fas fa-ticket-alt"></i> Play Now</button>
+            </div>
+        </section>
+
+        <!-- Promotions Section -->
+        <section class="promotions">
+            <h2 class="section-title"><i class="fas fa-gift"></i> Promotions</h2>
+            <div class="promo-cards">
+                <!-- Promotion 1 -->
+                <div class="promo-card">
+                    <div class="promo-image">
+                        <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3" alt="Welcome Bonus">
+                    </div>
+                    <div class="promo-content">
+                        <h3 class="promo-title">Welcome Bonus</h3>
+                        <p class="promo-desc">Get 100% bonus up to $1000 on your first deposit</p>
+                        <a class="game-btn">Claim Now</a>
+                    </div>
+                </div>
+                
+                <!-- Promotion 2 -->
+                <div class="promo-card">
+                    <div class="promo-image">
+                        <img src="https://images.unsplash.com/photo-1620418003929-5a3c5799aae3?ixlib=rb-4.0.3" alt="Free Spins">
+                    </div>
+                    <div class="promo-content">
+                        <h3 class="promo-title">Weekly Free Spins</h3>
+                        <p class="promo-desc">Get 50 free spins every Friday on selected slots</p>
+                        <a class="game-btn">Claim Now</a>
+                    </div>
+                </div>
+                
+                <!-- Promotion 3 -->
+                <div class="promo-card">
+                    <div class="promo-image">
+                        <img src="https://images.unsplash.com/photo-1519817914152-22d216bb9170?ixlib=rb-4.0.3" alt="Cashback">
+                    </div>
+                    <div class="promo-content">
+                        <h3 class="promo-title">10% Cashback</h3>
+                        <p class="promo-desc">Get 10% cashback on all losses every week</p>
+                        <a class="game-btn">Claim Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Lucky7 Casino</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-gavel"></i> Terms & Conditions</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Games</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-dice"></i> Slots</a></li>
+                        <li><a href="#"><i class="fas fa-spade"></i> Table Games</a></li>
+                        <li><a href="#"><i class="fas fa-tower-broadcast"></i> Live Casino</a></li>
+                        <li><a href="#"><i class="fas fa-poker-chip"></i> Poker</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-wallet"></i> Payments</a></li>
+                        <li><a href="#"><i class="fas fa-hand-holding-usd"></i> Responsible Gaming</a></li>
+                        <li><a href="#"><i class="fas fa-lock"></i> Security</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Payment Methods</h3>
+                    <div class="payment-methods">
+                        <span class="payment-method">Visa</span>
+                        <span class="payment-method">MasterCard</span>
+                        <span class="payment-method">PayPal</span>
+                        <span class="payment-method">Skrill</span>
+                        <span class="payment-method">Neteller</span>
+                        <span class="payment-method">Bitcoin</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Lucky7 Casino. All rights reserved. | 18+ Please gamble responsibly.</p>
+                <p>Gambling can be addictive. Please play responsibly.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Login to Your Account</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Game Window -->
+    <div class="game-window" id="game-window">
+        <div class="game-header">
+            <h3 id="game-title">Slot Machine</h3>
+            <button id="close-game">Close <i class="fas fa-times"></i></button>
+        </div>
+        <div class="game-container">
+            <div class="slot-machine">
+                <div class="slot-reels">
+                    <div class="reel" id="reel1">🍒</div>
+                    <div class="reel" id="reel2">🍋</div>
+                    <div class="reel" id="reel3">🍊</div>
+                </div>
+                <div class="slot-controls">
+                    <button class="spin-btn" id="spin-btn">AUTO SPIN</button>
+                </div>
+                <div class="auto-spin-controls">
+                    <label>
+                        <input type="checkbox" id="auto-spin-checkbox"> Auto Spin Continuously
+                    </label>
+                </div>
+                <div class="bet-controls">
+                    <span>Bet: </span>
+                    <input type="number" class="bet-amount" id="bet-amount" value="5" min="1" max="100">
+                    <span>$</span>
+                </div>
+            </div>
+            <div class="balance-info">
+                Balance: $<span id="balance-amount">1240.00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win Animation -->
+    <div class="win-animation" id="win-animation">
+        <div class="win-text" id="win-text">WINNER! $500</div>
+        <button class="btn btn-primary" id="close-win">Continue Playing</button>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Bet added to your slip!
+    </div>
+
+    <script>
+        // Sample data for games
+        const games = [
+            {
+                id: 1,
+                name: "Mega Fortune",
+                type: "slot",
+                jackpot: 2400000,
+                players: 4382,
+                rtp: 96.2
+            },
+            {
+                id: 2,
+                name: "Starburst",
+                type: "slot",
+                jackpot: 500000,
+                players: 3145,
+                rtp: 96.1
+            },
+            {
+                id: 3,
+                name: "VIP Blackjack",
+                type: "table",
+                minBet: 5,
+                players: 1872,
+                rtp: 99.5
+            }
+        ];
+
+        // DOM elements
+        const loginModal = document.getElementById('login-modal');
+        const gameWindow = document.getElementById('game-window');
+        const notification = document.getElementById('notification');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const closeGameBtn = document.getElementById('close-game');
+        const loginBtn = document.querySelector('.btn-primary');
+        const playButtons = document.querySelectorAll('.play-btn');
+        const spinBtn = document.getElementById('spin-btn');
+        const autoSpinCheckbox = document.getElementById('auto-spin-checkbox');
+        const reels = [
+            document.getElementById('reel1'),
+            document.getElementById('reel2'),
+            document.getElementById('reel3')
+        ];
+        const betAmount = document.getElementById('bet-amount');
+        const balanceAmount = document.getElementById('balance-amount');
+        const winAnimation = document.getElementById('win-animation');
+        const winText = document.getElementById('win-text');
+        const closeWinBtn = document.getElementById('close-win');
+
+        // Game state
+        let isSpinning = false;
+        let isAutoSpinning = false;
+        let autoSpinInterval = null;
+        let balance = 1240.00;
+
+        // Symbols for slot machine
+        const symbols = ['🍒', '🍋', '🍊', '🍇', '🍉', '💎'];
+
+        // Show notification function
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Open login modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        // Close login modal
+        closeModalBtn.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+
+        // Close game window
+        closeGameBtn.addEventListener('click', () => {
+            gameWindow.style.display = 'none';
+            stopAutoSpin();
+        });
+
+        // Close win animation
+        closeWinBtn.addEventListener('click', () => {
+            winAnimation.style.display = 'none';
+        });
+
+        // Play game buttons
+        playButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const gameName = button.getAttribute('data-game');
+                document.getElementById('game-title').textContent = gameName;
+                gameWindow.style.display = 'flex';
+                
+                // Start auto spin if it's a slot game
+                if (gameName !== "Blackjack" && gameName !== "Live Roulette" && 
+                    gameName !== "Live Baccarat" && gameName !== "Live Blackjack") {
+                    startAutoSpin();
+                }
+            });
+        });
+
+        // Spin button functionality
+        spinBtn.addEventListener('click', () => {
+            if (isAutoSpinning) {
+                stopAutoSpin();
+            } else {
+                startAutoSpin();
+            }
+        });
+
+        // Start auto spinning
+        function startAutoSpin() {
+            if (isSpinning) return;
+            
+            const bet = parseFloat(betAmount.value);
+            if (bet > balance) {
+                showNotification("Not enough balance!");
+                return;
+            }
+            
+            isAutoSpinning = true;
+            spinBtn.textContent = 'STOP SPIN';
+            spinBtn.classList.add('stop');
+            
+            // Deduct bet amount
+            balance -= bet;
+            balanceAmount.textContent = balance.toFixed(2);
+            
+            // Start continuous spinning
+            autoSpinInterval = setInterval(() => {
+                if (!isSpinning) {
+                    spinReels();
+                }
+            }, 100);
+        }
+
+        // Stop auto spinning
+        function stopAutoSpin() {
+            isAutoSpinning = false;
+            clearInterval(autoSpinInterval);
+            spinBtn.textContent = 'AUTO SPIN';
+            spinBtn.classList.remove('stop');
+        }
+
+        // Spin all reels
+        function spinReels() {
+            if (isSpinning) return;
+            
+            isSpinning = true;
+            
+            // Spin each reel with random delay
+            for (let i = 0; i < reels.length; i++) {
+                setTimeout(() => {
+                    spinReel(reels[i]);
+                }, i * 300);
+            }
+            
+            // Check result after all reels stop
+            setTimeout(() => {
+                checkResult();
+                isSpinning = false;
+                
+                // If auto spin is enabled and we have enough balance, continue
+                if (isAutoSpinning) {
+                    const bet = parseFloat(betAmount.value);
+                    if (bet > balance) {
+                        showNotification("Not enough balance for auto spin!");
+                        stopAutoSpin();
+                    }
+                }
+            }, 1500);
+        }
+
+        // Spin a single reel
+        function spinReel(reel) {
+            // Clear reel
+            reel.textContent = '';
+            
+            // Add spinning animation
+            reel.classList.add('spinning');
+            
+            // Generate random symbols during spin
+            let spinInterval = setInterval(() => {
+                reel.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            }, 100);
+            
+            // Stop after random time
+            setTimeout(() => {
+                clearInterval(spinInterval);
+                reel.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                reel.classList.remove('spinning');
+            }, 1000);
+        }
+
+        // Check slot result
+        function checkResult() {
+            const result = [
+                reels[0].textContent,
+                reels[1].textContent,
+                reels[2].textContent
+            ];
+            
+            const bet = parseFloat(betAmount.value);
+            let winAmount = 0;
+            
+            // Check if all symbols are the same (jackpot)
+            if (result[0] === result[1] && result[1] === result[2]) {
+                winAmount = bet * 10;
+                showBigWin(winAmount);
+            } 
+            // Check if two symbols are the same
+            else if (result[0] === result[1] || result[1] === result[2] || result[0] === result[2]) {
+                winAmount = bet * 2;
+                showNotification(`You won $${winAmount.toFixed(2)}!`);
+            } else {
+                showNotification("No win this time. Try again!");
+            }
+            
+            // Update balance
+            balance += winAmount;
+            balanceAmount.textContent = balance.toFixed(2);
+        }
+
+        // Show big win animation
+        function showBigWin(amount) {
+            winText.textContent = `WINNER! $${amount.toFixed(2)}`;
+            winAnimation.style.display = 'flex';
+        }
+
+        // Auto spin checkbox handler
+        autoSpinCheckbox.addEventListener('change', function() {
+            if (this.checked && !isAutoSpinning) {
+                startAutoSpin();
+            } else if (!this.checked && isAutoSpinning) {
+                stopAutoSpin();
+            }
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === gameWindow) {
+                gameWindow.style.display = 'none';
+                stopAutoSpin();
+            }
+            if (e.target === winAnimation) {
+                winAnimation.style.display = 'none';
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate jackpot counter
+            const jackpotElement = document.querySelector('.jackpot-amount');
+            let jackpotValue = 8452129;
+            
+            setInterval(() => {
+                jackpotValue += Math.floor(Math.random() * 100);
+                jackpotElement.textContent = `$${jackpotValue.toLocaleString()}`;
+            }, 5000);
+            
+            // Show welcome message
+            setTimeout(() => {
+                showNotification("Welcome to Lucky7 Casino! Claim your welcome bonus now.");
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

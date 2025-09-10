@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetPro - Sports Betting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a472a;
+            --secondary: #2e8b57;
+            --accent: #f1c40f;
+            --dark: #121f17;
+            --light: #f5f5f5;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --grey: #6c757d;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .btn-primary:hover {
+            background-color: #e6b800;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?ixlib=rb-4.0.3') no-repeat center center/cover;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Sports Navigation */
+        .sports-nav {
+            background-color: var(--secondary);
+            padding: 15px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .sports-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .sports-nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .sports-nav ul li a.active,
+        .sports-nav ul li a:hover {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Betting Events */
+        .events-section {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .event-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .event-time {
+            font-size: 14px;
+        }
+        
+        .event-body {
+            padding: 15px;
+        }
+        
+        .teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .team {
+            text-align: center;
+            width: 40%;
+        }
+        
+        .team-name {
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .vs {
+            font-weight: bold;
+            color: #777;
+        }
+        
+        .bet-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .bet-btn {
+            background-color: var(--light);
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .bet-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Bet Slip */
+        .bet-slip {
+            position: fixed;
+            bottom: 0;
+            right: 20px;
+            width: 320px;
+            background-color: white;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 90;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .bet-slip-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .bet-slip-body {
+            padding: 15px;
+        }
+        
+        .bet-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .bet-selection {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .bet-remove {
+            color: var(--danger);
+            cursor: pointer;
+        }
+        
+        .bet-stake {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        
+        .potential-win {
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .place-bet-btn {
+            background-color: var(--accent);
+            color: var(--dark);
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .place-bet-btn:hover {
+            background-color: #e6b800;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bet-slip {
+                width: 100%;
+                right: 0;
+            }
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-switch {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .form-switch a {
+            color: var(--secondary);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: var(--success);
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background-color: var(--danger);
+        }
+        
+        /* User info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+        
+        .user-balance {
+            background: var(--secondary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">BetPro</div>
+            <nav>
+                <ul>
+                    <li><a href="sports.html" class="active">Sports</a></li>
+                    <li><a href="#">Live</a></li>
+                    <li><a href="casino.html">Casino</a></li>
+                    <li><a href="#">Promotions</a></li>
+                    <li><a href="#">Help</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons" id="auth-buttons">
+                <button class="btn btn-outline" id="login-btn">Login</button>
+                <button class="btn btn-primary" id="register-btn">Register</button>
+            </div>
+            <div class="user-info" id="user-info" style="display: none;">
+                <div class="user-balance">Balance: <span id="balance-amount">0</span> KSH</div>
+                <button class="btn btn-outline" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Bet on Your Favorite Sports</h1>
+            <p>Get the best odds on football, basketball, tennis and more. Sign up now and get a 100% bonus on your first deposit!</p>
+            <button class="btn btn-primary" id="hero-register-btn">Join Now</button>
+        </div>
+    </section>
+
+    <!-- Sports Navigation -->
+    <div class="sports-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#" class="active">Football</a></li>
+                <li><a href="#">Basketball</a></li>
+                <li><a href="#">Tennis</a></li>
+                <li><a href="#">Hockey</a></li>
+                <li><a href="#">Baseball</a></li>
+                <li><a href="#">Boxing</a></li>
+                <li><a href="#">Cricket</a></li>
+                <li><a href="#">Golf</a></li>
+                <li><a href="#">Rugby</a></li>
+                <li><a href="#">UFC</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Upcoming Events Section -->
+        <section class="events-section">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid" id="events-container">
+                <!-- Events will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Live Events Section -->
+        <section class="events-section">
+            <h2 class="section-title">Live Now</h2>
+            <div class="events-grid" id="live-events-container">
+                <!-- Live events will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Bet Slip -->
+    <div class="bet-slip" id="bet-slip">
+        <div class="bet-slip-header" id="toggle-bet-slip">
+            <h3>Bet Slip (0)</h3>
+            <span>▲</span>
+        </div>
+        <div class="bet-slip-body" id="bet-slip-body">
+            <p>No bets added yet</p>
+            <!-- Bet items will be added here -->
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Login to Your Account</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <div class="form-switch">
+                    Don't have an account? <a id="switch-to-register">Register here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Create an Account</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+                <div class="form-switch">
+                    Already have an account? <a id="switch-to-login">Login here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Bet added to your slip!
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BetPro</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Responsible Gambling</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Payment Methods</a></li>
+                        <li><a href="#">Bonus Terms</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Sports</h3>
+                    <ul>
+                        <li><a href="#">Football</a></li>
+                        <li><a href="#">Basketball</a></li>
+                        <li><a href="#">Tennis</a></li>
+                        <li><a href="#">Live Betting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Download Our App</h3>
+                    <ul>
+                        <li><a href="#">iOS App</a></li>
+                        <li><a href="#">Android App</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 BetPro. All rights reserved. | 18+ Please gamble responsibly.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for events
+        const events = [
+            {
+                id: 1,
+                league: "Premier League",
+                time: "Today, 19:45",
+                team1: "Manchester United",
+                team2: "Liverpool",
+                odds: {
+                    team1: 2.5,
+                    draw: 3.2,
+                    team2: 2.8
+                }
+            },
+            {
+                id: 2,
+                league: "La Liga",
+                time: "Today, 20:00",
+                team1: "Barcelona",
+                team2: "Real Madrid",
+                odds: {
+                    team1: 2.1,
+                    draw: 3.5,
+                    team2: 3.0
+                }
+            },
+            {
+                id: 3,
+                league: "NBA",
+                time: "Today, 23:30",
+                team1: "Lakers",
+                team2: "Warriors",
+                odds: {
+                    team1: 1.9,
+                    draw: 8.5,
+                    team2: 1.95
+                }
+            },
+            {
+                id: 4,
+                league: "UEFA Champions League",
+                time: "Tomorrow, 20:00",
+                team1: "Bayern Munich",
+                team2: "PSG",
+                odds: {
+                    team1: 2.2,
+                    draw: 3.6,
+                    team2: 2.9
+                }
+            }
+        ];
+
+        // Sample data for live events
+        const liveEvents = [
+            {
+                id: 101,
+                league: "Premier League",
+                time: "Live 63'",
+                team1: "Arsenal",
+                team2: "Chelsea",
+                score: "2-1",
+                odds: {
+                    team1: 1.8,
+                    draw: 3.0,
+                    team2: 4.2
+                }
+            },
+            {
+                id: 102,
+                league: "ATP Masters",
+                time: "Live Set 3",
+                team1: "Nadal",
+                team2: "Djokovic",
+                score: "1-1",
+                odds: {
+                    team1: 2.1,
+                    team2: 1.8
+                }
+            }
+        ];
+
+        // User management
+        const MAX_USERS = 300;
+        let users = JSON.parse(localStorage.getItem('betpro_users')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('betpro_currentUser')) || null;
+        
+        // Bet slip functionality
+        let betSlip = [];
+        const betSlipElement = document.getElementById('bet-slip');
+        const betSlipBody = document.getElementById('bet-slip-body');
+        const toggleBetSlip = document.getElementById('toggle-bet-slip');
+        const notification = document.getElementById('notification');
+        
+        // DOM elements
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const heroRegisterBtn = document.getElementById('hero-register-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const switchToRegister = document.getElementById('switch-to-register');
+        const switchToLogin = document.getElementById('switch-to-login');
+        const authButtons = document.getElementById('auth-buttons');
+        const userInfo = document.getElementById('user-info');
+        const balanceAmount = document.getElementById('balance-amount');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+
+        // Function to show notification
+        function showNotification(message, isError = false) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            if (isError) {
+                notification.classList.add('error');
+            } else {
+                notification.classList.remove('error');
+            }
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Function to update UI based on login status
+        function updateUI() {
+            if (currentUser) {
+                authButtons.style.display = 'none';
+                userInfo.style.display = 'flex';
+                balanceAmount.textContent = currentUser.balance.toLocaleString();
+            } else {
+                authButtons.style.display = 'flex';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        // Function to register a new user
+        function registerUser(username, password) {
+            if (users.length >= MAX_USERS) {
+                showNotification("Sorry, we've reached our maximum user limit", true);
+                return false;
+            }
+            
+            if (users.find(user => user.username === username)) {
+                showNotification("Username already exists", true);
+                return false;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                username,
+                password,
+                balance: 0.00, // Starting balance in KSH
+                bets: []
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('betpro_users', JSON.stringify(users));
+            
+            showNotification("Registration successful! You can now login.");
+            return true;
+        }
+
+        // Function to login user
+        function loginUser(username, password) {
+            const user = users.find(user => user.username === username && user.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('betpro_currentUser', JSON.stringify(currentUser));
+                updateUI();
+                showNotification(`Welcome back, ${username}!`);
+                return true;
+            }
+            
+            showNotification("Invalid username or password", true);
+            return false;
+        }
+
+        // Function to logout user
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem('betpro_currentUser');
+            updateUI();
+            showNotification("You have been logged out");
+        }
+
+        // Function to render events
+        function renderEvents() {
+            const eventsContainer = document.getElementById('events-container');
+            const liveEventsContainer = document.getElementById('live-events-container');
+            
+            // Clear containers
+            eventsContainer.innerHTML = '';
+            liveEventsContainer.innerHTML = '';
+            
+            // Render upcoming events
+            events.forEach(event => {
+                const eventElement = createEventElement(event, false);
+                eventsContainer.appendChild(eventElement);
+            });
+            
+            // Render live events
+            liveEvents.forEach(event => {
+                const eventElement = createEventElement(event, true);
+                liveEventsContainer.appendChild(eventElement);
+            });
+        }
+        
+        // Function to create event element
+        function createEventElement(event, isLive) {
+            const eventCard = document.createElement('div');
+            eventCard.className = 'event-card';
+            
+            const eventHeader = document.createElement('div');
+            eventHeader.className = 'event-header';
+            eventHeader.innerHTML = `
+                <div>${event.league}</div>
+                <div class="event-time">${event.time}</div>
+            `;
+            
+            const eventBody = document.createElement('div');
+            eventBody.className = 'event-body';
+            
+            const teams = document.createElement('div');
+            teams.className = 'teams';
+            
+            // Add score if it's a live event
+            const scoreHtml = isLive ? `<div class="score">${event.score}</div>` : '';
+            
+            teams.innerHTML = `
+                <div class="team">
+                    <div class="team-name">${event.team1}</div>
+                </div>
+                <div class="vs">VS${scoreHtml ? `<br>${scoreHtml}` : ''}</div>
+                <div class="team">
+                    <div class="team-name">${event.team2}</div>
+                </div>
+            `;
+            
+            const betOptions = document.createElement('div');
+            betOptions.className = 'bet-options';
+            
+            // Create bet buttons based on available odds
+            if (event.odds.team1) {
+                const team1Btn = document.createElement('div');
+                team1Btn.className = 'bet-btn';
+                team1Btn.innerHTML = `${event.team1.split(' ')[0]}<br>${event.odds.team1}`;
+                team1Btn.addEventListener('click', () => {
+                    if (!currentUser) {
+                        showNotification("Please login to place bets", true);
+                        loginModal.style.display = 'flex';
+                        return;
+                    }
+                    addToBetSlip(event, `${event.team1} Win`, event.odds.team1);
+                });
+                betOptions.appendChild(team1Btn);
+            }
+            
+            if (event.odds.draw) {
+                const drawBtn = document.createElement('div');
+                drawBtn.className = 'bet-btn';
+                drawBtn.innerHTML = `Draw<br>${event.odds.draw}`;
+                drawBtn.addEventListener('click', () => {
+                    if (!currentUser) {
+                        showNotification("Please login to place bets", true);
+                        loginModal.style.display = 'flex';
+                        return;
+                    }
+                    addToBetSlip(event, 'Draw', event.odds.draw);
+                });
+                betOptions.appendChild(drawBtn);
+            }
+            
+            if (event.odds.team2) {
+                const team2Btn = document.createElement('div');
+                team2Btn.className = 'bet-btn';
+                team2Btn.innerHTML = `${event.team2.split(' ')[0]}<br>${event.odds.team2}`;
+                team2Btn.addEventListener('click', () => {
+                    if (!currentUser) {
+                        showNotification("Please login to place bets", true);
+                        loginModal.style.display = 'flex';
+                        return;
+                    }
+                    addToBetSlip(event, `${event.team2} Win`, event.odds.team2);
+                });
+                betOptions.appendChild(team2Btn);
+            }
+            
+            eventBody.appendChild(teams);
+            eventBody.appendChild(betOptions);
+            
+            eventCard.appendChild(eventHeader);
+            eventCard.appendChild(eventBody);
+            
+            return eventCard;
+        }
+        
+        // Function to add selection to bet slip
+        function addToBetSlip(event, selection, odds) {
+            // Check if the same selection already exists
+            const existingIndex = betSlip.findIndex(bet => 
+                bet.eventId === event.id && bet.selection === selection
+            );
+            
+            if (existingIndex === -1) {
+                betSlip.push({
+                    eventId: event.id,
+                    eventName: `${event.team1} vs ${event.team2}`,
+                    selection,
+                    odds: parseFloat(odds),
+                    stake: 0
+                });
+                
+                updateBetSlip();
+                
+                // Show bet slip if it's hidden
+                betSlipElement.style.display = 'block';
+                showNotification("Bet added to your slip!");
+            } else {
+                showNotification("This selection is already in your bet slip.");
+            }
+        }
+        
+        // Function to update bet slip UI
+        function updateBetSlip() {
+            // Update header count
+            document.querySelector('.bet-slip-header h3').textContent = `Bet Slip (${betSlip.length})`;
+            
+            // Clear bet slip body
+            betSlipBody.innerHTML = '';
+            
+            if (betSlip.length === 0) {
+                betSlipBody.innerHTML = '<p>No bets added yet</p>';
+                return;
+            }
+            
+            let totalStake = 0;
+            let potentialWin = 0;
+            
+            // Create elements for each bet
+            betSlip.forEach((bet, index) => {
+                const betItem = document.createElement('div');
+                betItem.className = 'bet-item';
+                
+                betItem.innerHTML = `
+                    <div class="bet-selection">
+                        <div>${bet.eventName} - ${bet.selection}</div>
+                        <div class="bet-remove" data-index="${index}">×</div>
+                    </div>
+                    <div>Odds: ${bet.odds}</div>
+                    <input type="number" class="bet-stake" placeholder="Stake amount" min="1" value="${bet.stake || ''}" data-index="${index}">
+                    <div class="potential-win">Potential win: ${(bet.stake * bet.odds || 0).toLocaleString()} KSH</div>
+                `;
+                
+                betSlipBody.appendChild(betItem);
+                
+                if (bet.stake) {
+                    totalStake += bet.stake;
+                    potentialWin += bet.stake * bet.odds;
+                }
+                
+                // Add event listener to remove button
+                betItem.querySelector('.bet-remove').addEventListener('click', (e) => {
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    betSlip.splice(index, 1);
+                    updateBetSlip();
+                    showNotification("Bet removed from your slip");
+                });
+                
+                // Add event listener to stake input
+                const stakeInput = betItem.querySelector('.bet-stake');
+                stakeInput.addEventListener('input', (e) => {
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    const value = parseFloat(e.target.value) || 0;
+                    betSlip[index].stake = value;
+                    updateBetSlip();
+                });
+            });
+            
+            // Add total row and place bet button
+            const totals = document.createElement('div');
+            totals.innerHTML = `
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong>Total Stake:</strong>
+                        <strong>${totalStake.toLocaleString()} KSH</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                        <strong>Potential Win:</strong>
+                        <strong>${potentialWin.toLocaleString()} KSH</strong>
+                    </div>
+                </div>
+                <button class="place-bet-btn">Place Bet</button>
+            `;
+            
+            // Add event listener to place bet button
+            totals.querySelector('.place-bet-btn').addEventListener('click', placeBet);
+            
+            betSlipBody.appendChild(totals);
+        }
+        
+        // Function to handle placing a bet
+        function placeBet() {
+            // Validate all stakes are entered and greater than 0
+            const invalidStakes = betSlip.some(bet => !bet.stake || bet.stake <= 0);
+            
+            if (invalidStakes) {
+                showNotification("Please enter a valid stake amount for all selections.", true);
+                return;
+            }
+            
+            // Calculate total stake
+            const totalStake = betSlip.reduce((sum, bet) => sum + bet.stake, 0);
+            
+            // Check if user has enough balance
+            if (totalStake > currentUser.balance) {
+                showNotification("Insufficient balance for this bet", true);
+                return;
+            }
+            
+            // Deduct stake from balance and save bet
+            currentUser.balance -= totalStake;
+            currentUser.bets.push({
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                bets: [...betSlip],
+                stake: totalStake,
+                status: 'pending'
+            });
+            
+            // Update user in storage
+            const userIndex = users.findIndex(user => user.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('betpro_users', JSON.stringify(users));
+                localStorage.setItem('betpro_currentUser', JSON.stringify(currentUser));
+            }
+            
+            // Update UI
+            updateUI();
+            
+            // In a real application, this would send the bet to a server
+            showNotification(`Bet placed successfully! Stake: ${totalStake.toLocaleString()} KSH`);
+            
+            // Clear bet slip
+            betSlip = [];
+            updateBetSlip();
+        }
+        
+        // Toggle bet slip visibility
+        toggleBetSlip.addEventListener('click', () => {
+            const isVisible = betSlipBody.style.display !== 'none';
+            betSlipBody.style.display = isVisible ? 'none' : 'block';
+            toggleBetSlip.querySelector('span').textContent = isVisible ? '▼' : '▲';
+        });
+        
+        // Event listeners for modals
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        registerBtn.addEventListener('click', () => {
+            registerModal.style.display = 'flex';
+        });
+        
+        heroRegisterBtn.addEventListener('click', () => {
+            registerModal.style.display = 'flex';
+        });
+        
+        logoutBtn.addEventListener('click', logoutUser);
+        
+        switchToRegister.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'flex';
+        });
+        
+        switchToLogin.addEventListener('click', () => {
+            registerModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+        
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                registerModal.style.display = 'none';
+            });
+        });
+        
+        // Login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (loginUser(username, password)) {
+                loginModal.style.display = 'none';
+                loginForm.reset();
+            }
+        });
+        
+        // Register form submission
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('register-username').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                showNotification("Passwords do not match", true);
+                return;
+            }
+            
+            if (registerUser(username, password)) {
+                registerModal.style.display = 'none';
+                registerForm.reset();
+                loginModal.style.display = 'flex';
+            }
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+        });
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderEvents();
+            updateUI();
+            
+            // Add active class to sports navigation items
+            const sportsNavItems = document.querySelectorAll('.sports-nav a');
+            sportsNavItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    sportsNavItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
